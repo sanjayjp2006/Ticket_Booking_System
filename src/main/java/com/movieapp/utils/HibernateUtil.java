@@ -1,0 +1,28 @@
+package com.movieapp.utils;
+
+import com.movieapp.model.*;
+import org.hibernate.SessionFactory;
+import org.hibernate.cfg.Configuration;
+
+public class HibernateUtil {
+    private static final SessionFactory sessionFactory = buildSessionFactory();
+
+    private static SessionFactory buildSessionFactory() {
+        try {
+            Configuration configuration = new Configuration().configure();
+            configuration.addAnnotatedClass(Customer.class);
+            configuration.addAnnotatedClass(Movie.class);
+            configuration.addAnnotatedClass(Show.class);
+            configuration.addAnnotatedClass(Seat.class);
+            configuration.addAnnotatedClass(Booking.class);
+            return configuration.buildSessionFactory();
+        } catch (Exception ex) {
+            System.err.println("Initial SessionFactory creation failed." + ex);
+            throw new ExceptionInInitializerError(ex);
+        }
+    }
+
+    public static SessionFactory getSessionFactory() {
+        return sessionFactory;
+    }
+}
